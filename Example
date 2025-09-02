@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pangalan ng Tindahan — Propesyonal na Template</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#0ea5a4; /* primary brand color */
+      --accent-2:#2b6cb0;
+      --muted:#666;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial;margin:0;color:#111;background:var(--bg);-webkit-font-smoothing:antialiased}
+
+    header{position:sticky;top:0;z-index:1000;background:linear-gradient(90deg,var(--accent-2),var(--accent));color:#fff;padding:18px 0;box-shadow:0 6px 18px rgba(34,34,34,0.08)}
+    .container{max-width:1100px;margin:0 auto;padding:0 18px}
+    nav{display:flex;align-items:center;gap:18px}
+    .brand{font-weight:800;font-size:18px}
+    .nav-right{margin-left:auto;display:flex;gap:12px;align-items:center}
+    .nav-right a{color:#fff;text-decoration:none;font-weight:600}
+    .cart-btn{background:rgba(255,255,255,0.12);padding:8px 12px;border-radius:10px;display:flex;gap:8px;align-items:center}
+    .cart-count{background:#fff;color:var(--accent);padding:4px 8px;border-radius:999px;font-weight:700}
+
+    .hero{padding:56px 0;color:#fff}
+    .hero-inner{display:flex;gap:20px;align-items:center}
+    .hero-copy{flex:1}
+    .hero h1{font-size:36px;margin:0 0 12px}
+    .hero p{margin:0 0 18px;opacity:0.95}
+    .cta{background:#fff;color:var(--accent);padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none}
+    .hero-media{width:420px;max-width:40%;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(43,108,176,0.18)}
+
+    main{padding:28px 0}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    .grid{display:grid;gap:18px}
+    .products-grid{grid-template-columns:repeat(3,1fr)}
+
+    .card{background:var(--card);border-radius:12px;padding:12px;box-shadow:0 6px 20px rgba(17,24,39,0.04);transition:transform .18s ease,box-shadow .18s ease}
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(17,24,39,0.08)}
+    .card img{width:100%;height:200px;object-fit:cover;border-radius:10px}
+    .card h3{margin:10px 0 6px;font-size:18px}
+    .price{font-weight:700}
+    .card .meta{display:flex;justify-content:space-between;align-items:center}
+    .small{color:var(--muted);font-size:13px}
+
+    .modal{position:fixed;inset:0;background:rgba(10,10,10,0.5);display:none;align-items:center;justify-content:center;padding:24px}
+    .modal.open{display:flex}
+    .modal-card{width:100%;max-width:920px;background:#fff;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+    .modal-media img{width:100%;height:100%;object-fit:cover}
+    .modal-content{padding:18px}
+    .close-btn{background:transparent;border:0;font-weight:700;cursor:pointer}
+
+    .cart-panel{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 18px 40px rgba(17,24,39,0.06)}
+
+    footer{margin-top:32px;padding:18px 0;color:var(--muted);text-align:center}
+
+    @media(max-width:1000px){.products-grid{grid-template-columns:repeat(2,1fr)}.hero-media{display:none}}
+    @media(max-width:640px){.products-grid{grid-template-columns:1fr}.hero-inner{flex-direction:column}.hero h1{font-size:26px}.hero p{font-size:15px}}
+
+    .hidden{display:none}
+    .muted{color:var(--muted)}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.06)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">Pangalan ng Tindahan</div>
+        <div class="nav-right">
+          <a href="#products">Produkto</a>
+          <a href="#contact">Kontak</a>
+          <div class="cart-btn" id="cartBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="background:linear-gradient(180deg, rgba(0,0,0,0.03), transparent);">
+      <div class="hero-inner">
+        <div class="hero-copy" data-aos="fade-up">
+          <h1>Premium na produkto, diretso sa pinto mo</h1>
+          <p>Propesyonal na presentation, mabilis na checkout — i-edit lang ang laman sa ibaba para ilagay ang sariling produkto at presyo.</p>
+          <a class="cta" href="#products">Tingnan ang Mga Produkto</a>
+        </div>
+        <div class="hero-media" data-aos="fade-left">
+          <img src="https://images.unsplash.com/photo-1513709630908-0a6cfb6fd4fa?w=1200&q=60" alt="Hero" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="section-title">
+        <h2>Mga Produkto</h2>
+        <div class="small muted">Mag-click sa product para sa detalye</div>
+      </div>
+      <div id="productGrid" class="grid products-grid"></div>
+    </section>
+
+    <section style="margin-top:28px">
+      <div class="grid" style="grid-template-columns:1fr;gap:12px">
+        <div class="cart-panel">
+          <h3>Cart</h3>
+          <div id="cartContents"><p class="muted">Walang laman ang cart mo.</p></div>
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+            <div id="paypalContainer"></div>
+            <a id="stripeLink" class="btn btn-primary" href="#" target="_blank">Checkout (Stripe Link)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <small>© <span id="year"></span> Pangalan ng Tindahan • Lahat ng Karapatan Nakalaan.</small>
+    </footer>
+  </main>
+
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-media"><img id="modalImg" src="" alt=""></div>
+      <div class="modal-content">
+        <button class="close-btn" id="closeModal">Close ✕</button>
+        <h3 id="modalTitle">Title</h3>
+        <p id="modalDesc">Description</p>
+        <p class="price" id="modalPrice">₱0.00</p>
+        <div style="margin-top:12px">
+          <button id="modalAdd" class="btn btn-primary">Add to cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=PHP"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/example_placeholder';
+    const products = [
+      {id:'p1',name:'Signature Mug',price:299.00,description:'Ceramic mug with premium print. 12oz.',image:'https://images.unsplash.com/photo-1602524819268-35b75b9eb4b2?w=800&q=60'},
+      {id:'p2',name:'Leather Notebook',price:899.00,description:'Hand-stitched leather journal. 200 pages.',image:'https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=800&q=60'},
+      {id:'p3',name:'Wireless Earbuds',price:2499.00,description:'True wireless earbuds with charging case.',image:'https://images.unsplash.com/photo-1585386959984-a4155224b2b6?w=800&q=60'}
+    ];
+
+    function formatPHP(n){ return '₱ ' + n.toFixed(2); }
+    function storageGet(){ return JSON.parse(localStorage.getItem('shop_cart')||'[]'); }
+    function storageSave(cart){ localStorage.setItem('shop_cart',JSON.stringify(cart)); updateCartUI(); }
+
+    function renderProducts(){
+      const grid = document.getElementById('productGrid'); grid.innerHTML='';
+      products.forEach(p=>{
+        const card = document.createElement('div'); card.className='card';
+        card.setAttribute('data-aos','fade-up');
+        card.innerHTML = `
+          <img loading="lazy" src="${p.image}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <p class="small muted">${p.description}</p>
+          <div class="meta" style="margin-top:10px">
+            <div class="price">${formatPHP(p.price)}</div>
+            <div>
+              <button class="btn btn-ghost" onclick="openModal('${p.id}')">View</button>
+              <button class="btn btn-primary" onclick="addToCart('${p.id}')">Add</button>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    const modal = document.getElementById('productModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalAdd = document.getElementById('modalAdd');
+    let currentModalProduct = null;
+
+    function openModal(id){
+      const p = products.find(x=>x.id===id); if(!p) return;
+      currentModalProduct = p;
+      modalImg.src = p.image; modalTitle.textContent = p.name; modalDesc.textContent = p.description; modalPrice.textContent = formatPHP(p.price);
+      modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+    }
+    document.getElementById('closeModal').addEventListener('click', ()=>{ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); });
+
+    function updateCartUI(){
+      const cart = storageGet();
+      const cartContents = document.getElementById('cartContents');
+      const cartCount = document.getElementById('cartCount');
+      if(cart.length===0){ cartContents.innerHTML = '<p class="muted">Walang laman ang cart mo.</p>'; cartCount.textContent = '0'; return; }
+      let html = '<ul style="list-style:none;padding:0;margin:0">';
+      cart.forEach(item=>{
+        html += `<li style="padding:8px 0;border-bottom:1px solid #f3f4f6;display:flex;justify-content:space-between;align-items:center">
+          <div><strong>${item.name}</strong><br><small class="muted">${formatPHP(item.price)} × ${item.qty}</small></div>
+          <div>
+            <button onclick="changeQty('${item.id}',-1)" class="btn">-</button>
+            <button onclick="changeQty('${item.id}',1)" class="btn">+</button>
+            <button onclick="removeFromCart('${item.id}')" class="btn" style="color:#a00">Remove</button>
+          </div>
+        </li>`;
+      });
+      html += `</ul><p style="margin-top:12px"><strong>Total: ${formatPHP(cart.reduce((s,i)=>s + i.price*i.qty,0))}</strong></p>`;
+      cartContents.innerHTML = html; cartCount.textContent = cart.reduce((s,i)=>s+i.qty,0);
+      document.getElementById('stripeLink').href = STRIPE_PAYMENT_LINK;
+    }
+
+    function addToCart(id){
+      const cart = storageGet(); const p = products.find(x=>x.id===id); if(!p) return;
+      const existing = cart.find(i=>i.id===id);
+      if(existing) existing.qty += 1; else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
+      storageSave(cart);
+      const btn = document.querySelector(".cart-btn"); btn.animate([{ transform: 'scale(1.05)' },{ transform: 'scale(1)' }], { duration:220 });
+    }
+    function changeQty(id,delta){ const cart = storageGet(); const item = cart.find(i=>i.id===id); if(!item) return; item.qty += delta; if(item.qty<1) removeFromCart(id); else storageSave(cart); }
+    function removeFromCart(id){ let cart = storageGet(); cart = cart.filter(i=>i.id!==id); storageSave(cart); }
+
+    function setupPayPal(){
+      if(typeof paypal === 'undefined'){ document.getElementById('paypalContainer').innerHTML = '<p class="muted">(PayPal SDK not loaded — palitan ang YOUR_PAYPAL_CLIENT_ID sa script tag)</p>'; return; }
+      paypal.Buttons({
+        style:{layout:'vertical',color:'gold',shape:'pill',label:'paypal'},
+        createOrder: function(data,actions){
+          const total = storageGet().reduce((s,i)=>s + i.price*i.qty,0);
+          if(total <= 0){ alert('Walang laman ang cart'); return; }
+          return actions.order.create({ purchase_units:[{ amount:{ value: total.toFixed(2), currency_code:'PHP' }, description:'Purchase from Pangalan ng Tindahan' }] });
+        },
+        onApprove: function(data,actions){ return actions.order.capture().then(function(details){ alert('Salamat! Bayad na mula sa ' + (details.payer.name.given_name || '') + '. Order ID: ' + data.orderID); localStorage.removeItem('shop_cart'); updateCartUI(); }); },
+        onError: function(err){ console.error(err); alert('Payment error — tingnan console.'); }
+      }).render('#paypalContainer');
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    renderProducts(); updateCartUI();
+    window.addEventListener('load', function(){
